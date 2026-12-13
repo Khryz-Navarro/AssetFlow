@@ -1,4 +1,4 @@
-# AssetFlow — Adobe Premiere Pro & After Effects CEP Panel
+# AssetFlow
 
 **AssetFlow** is a cross-app dockable CEP (Common Extensibility Platform) extension for **Adobe Premiere Pro** and **After Effects** built with **React 18**, **Vite**, **Tailwind CSS**, **Node.js**, and **ExtendScript**.
 
@@ -104,6 +104,7 @@ This compiles the React/Tailwind app into `dist/` (`dist/index.html`, `dist/asse
 Adobe blocks unsigned CEP extensions until `PlayerDebugMode` is enabled.
 
 - **Windows (PowerShell):**
+
   ```powershell
   foreach ($v in 9..13) {
     New-Item -Path "HKCU:\Software\Adobe\CSXS.$v" -Force | Out-Null
@@ -123,6 +124,7 @@ Adobe blocks unsigned CEP extensions until `PlayerDebugMode` is enabled.
 Symlink the project folder into your Adobe CEP extensions directory so rebuilding `dist/` updates the panel immediately.
 
 - **Windows — Premiere Pro 2026 app folder (PowerShell as Administrator):**
+
   ```powershell
   New-Item -ItemType SymbolicLink `
     -Path "C:\Program Files\Adobe\Adobe Premiere Pro 2026\CEP\extensions\com.assetflow" `
@@ -130,6 +132,7 @@ Symlink the project folder into your Adobe CEP extensions directory so rebuildin
   ```
 
 - **Windows — Shared user folder (works for both Premiere Pro and After Effects):**
+
   ```powershell
   New-Item -ItemType Directory -Force "$env:APPDATA\Adobe\CEP\extensions" | Out-Null
   New-Item -ItemType SymbolicLink `
@@ -187,18 +190,18 @@ The top bar contains three tabs (**Library**, **Pinterest**, **GIFs**), a host i
 
 Click the **Settings** (gear) icon in the top-right corner to configure:
 
-| Setting | Description |
-| :--- | :--- |
-| **GIPHY API key** | Your GIPHY developer key (overrides `VITE_GIPHY_API_KEY`). |
-| **Tenor-compatible endpoint** | Defaults to **KLIPY** (`https://api.klipy.com`). |
-| **Tenor / KLIPY API key** | Your KLIPY / Tenor v2 key (overrides `VITE_TENOR_API_KEY`). |
-| **ffmpeg executable** | Leave blank for auto-detection, click **Detect**, or enter a custom path. |
-| **Extra GIF loops** | Number of extra repeats baked into converted GIF videos (`0`–`20`). |
-| **Min clip length (sec)** | Automatically loops short GIFs until they reach at least this duration. |
-| **Download / cache folder** | Where Pinterest images and converted GIFs are saved (default: `~/Documents/AssetFlow`). |
-| **Import bin / folder name** | Target bin in Premiere Pro or folder in After Effects (default: `AssetFlow`). |
-| **Preview audio on hover** | Enables/disables hover audio playback in the Local Library. |
-| **Scan sub-folders recursively** | Includes nested directories when indexing linked folders. |
+| Setting                          | Description                                                                             |
+| :------------------------------- | :-------------------------------------------------------------------------------------- |
+| **GIPHY API key**                | Your GIPHY developer key (overrides `VITE_GIPHY_API_KEY`).                              |
+| **Tenor-compatible endpoint**    | Defaults to **KLIPY** (`https://api.klipy.com`).                                        |
+| **Tenor / KLIPY API key**        | Your KLIPY / Tenor v2 key (overrides `VITE_TENOR_API_KEY`).                             |
+| **ffmpeg executable**            | Leave blank for auto-detection, click **Detect**, or enter a custom path.               |
+| **Extra GIF loops**              | Number of extra repeats baked into converted GIF videos (`0`–`20`).                     |
+| **Min clip length (sec)**        | Automatically loops short GIFs until they reach at least this duration.                 |
+| **Download / cache folder**      | Where Pinterest images and converted GIFs are saved (default: `~/Documents/AssetFlow`). |
+| **Import bin / folder name**     | Target bin in Premiere Pro or folder in After Effects (default: `AssetFlow`).           |
+| **Preview audio on hover**       | Enables/disables hover audio playback in the Local Library.                             |
+| **Scan sub-folders recursively** | Includes nested directories when indexing linked folders.                               |
 
 ---
 
@@ -219,9 +222,11 @@ All host actions are handled by [host/index.jsx](file:///d:/githubs/extesion/hos
 ## Development & Debugging
 
 - **Watch mode:** Automatically rebuild `dist/` whenever you edit files in `src/`:
+
   ```bash
   npm run watch
   ```
+
   After a rebuild, close and reopen the panel in Premiere Pro / After Effects (or press `Ctrl+R` / `Cmd+R` inside the panel's DevTools).
 
 - **Remote DevTools:** `.debug` exposes Chromium DevTools ports:
